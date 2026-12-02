@@ -21,7 +21,7 @@ export default function Projects() {
                 switch (col) {
                     case "project":     return "Name";
                     case "description": return "Description";
-                    case "type":        return "Type";
+                    case "projectType":        return "Type";
                     default:            return col ?? "";
                 }
             };
@@ -47,7 +47,7 @@ export default function Projects() {
                     project: item.name || item.gitName,
                     name: item.name,
                     gitName: item.gitName,
-                    type: item.type,
+                    projectType: item.projectType,
                     description: item.description,
                 })),
                 data.totalCount
@@ -83,7 +83,7 @@ export default function Projects() {
                         onRowClicked={onRowClicked}
                         columnDefs={[
                             { field: "project", flex: 2 },
-                            { field: "type", flex: 1 },
+                            { field: "projectType", flex: 1 },
                             { field: "description", flex: 4 },
                         ]}
                     />

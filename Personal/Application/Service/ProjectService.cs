@@ -91,7 +91,7 @@ public class ProjectService(
                         Name = repo.name ?? "",
                         Description = repo.description ?? "",
                         ReadMe = readmeContent,
-                        ProjectType = ProjectType.Other,
+                        ProjectType = ProjectType.Git,
                     });
                 }
             }

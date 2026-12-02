@@ -3,6 +3,6 @@
 
 namespace Personal.Application.Service.Interface;
 
-public interface ISkillsService
+public interface IInteractionService
 {
 }

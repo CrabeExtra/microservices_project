@@ -1,4 +1,4 @@
-
+namespace Personal.Database.Repository;
 
 using Microsoft.EntityFrameworkCore;
 using Personal.Database.Context;

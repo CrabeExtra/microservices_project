@@ -1,0 +1,33 @@
+.skill-search-input {
+    height: 50px;
+    font-size: 30px;
+    max-width: 80%;
+}
+
+.grid-row {
+    height: 500px;
+    width: 100%;
+}
+
+.grid-col {
+    min-width: 300px;
+}
+
+.searchbar-col {
+    text-align: center;
+}
+
+.ag-cell:focus,
+.ag-cell:focus-visible,
+.ag-cell-focus,
+.ag-cell-no-focus {
+    outline: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Row hover cursor */
+.ag-row:hover,
+.ag-cell:hover {
+    cursor: pointer;
+}

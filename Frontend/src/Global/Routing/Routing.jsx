@@ -39,11 +39,11 @@ export default function Routing() {
 
                     <Route element={<GridProvider />} >
                         <Route path="/skills" element={<Skills /> } />
-                        <Route path="/projects/:projectName" element={<ProjectInfo />} />
+                        <Route path="/projects" element={<Projects />} />
                     </Route>
                     
                     <Route path="/education" element={<Education />} />
-                    <Route path="/projects" element={<Projects />} />
+                    <Route path="/projects/:projectName" element={<ProjectInfo />} />
                     <Route path="/contact" element={<Contact />} />
                 </Route>
             </Routes>

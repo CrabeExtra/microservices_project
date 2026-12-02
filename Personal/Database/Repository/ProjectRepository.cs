@@ -8,7 +8,8 @@ using Personal.Domain.Entity;
 namespace Personal.Database.Repository;
 
 public class ProjectRepository(
-    AppDbContext db
+    AppDbContext db,
+    ILogger<ProjectRepository> logger
 ) : EntityRepository<ProjectEntity>(db), IProjectRepository
 {
     private static Project EntityToProject(ProjectEntity entity)
@@ -38,6 +39,13 @@ public class ProjectRepository(
 
     public async Task AddProject(Project newProject, CancellationToken ct = default)
     {
+        var existingEntity = await GetEntityByField("Name", newProject.Name ?? "", ct);
+        if(existingEntity.Any())
+        {
+            logger.LogWarning($"Attempt to create duplicate project ${newProject.Name}.");
+            return;
+        }
+
         var entity = ProjectToEntity(newProject);
         await CreateEntity(entity, ct);
     }
@@ -50,7 +58,7 @@ public class ProjectRepository(
         await DeleteEntityById(entity.First().Id, ct);
     }
 
-    public async Task EditProject(Project project, string newName, CancellationToken ct = default)
+    public async Task EditProject(Project project, string? newName, CancellationToken ct = default)
     {
         var entity = await GetEntityByField("Name", project.Name ?? "", ct);
 
@@ -58,7 +66,7 @@ public class ProjectRepository(
 
         var foundEntity = entity.First();
 
-        foundEntity.Name = newName;
+        foundEntity.Name = newName ?? foundEntity.Name;
         foundEntity.Description = project.Description ?? foundEntity.Description;
         foundEntity.ReadMe = project.ReadMe ?? foundEntity.ReadMe;
         foundEntity.ProjectType = project.ProjectType;

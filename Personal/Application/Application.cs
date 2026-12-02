@@ -14,7 +14,9 @@ public static class ApplicationCollectionExtensions
 
         // request scoped services
         services.AddScoped<ISkillService, SkillService>();
-    
+        services.AddScoped<IProjectService, ProjectService>();
+        services.AddScoped<IAdminHelperService, AdminHelperService>();
+
         return services;
     }
 }

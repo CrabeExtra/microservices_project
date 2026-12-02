@@ -10,22 +10,10 @@ namespace Personal.Api.Controller;
 
 [ApiController]
 public class SkillsController(
-    ISkillService skillsService,
-    IConfiguration configuration
+    IAdminHelperService adminHelper,
+    ISkillService skillsService
 ) : BaseController
 {
-
-    private readonly string adminKey = configuration["ADMIN_KEY"]
-            ?? throw new InvalidOperationException("ADMIN_KEY is not configured.");
-    private bool IsAdmin(string? key)
-    {
-        if (string.IsNullOrEmpty(key)) return false;
-
-        return CryptographicOperations.FixedTimeEquals(
-            Encoding.UTF8.GetBytes(key),
-            Encoding.UTF8.GetBytes(adminKey)
-        );
-    }
 
     [HttpGet]
     public async Task<ActionResult<PagedData<Skill>>> GetSkills(
@@ -47,7 +35,7 @@ public class SkillsController(
         [FromBody] AdminRequest<Skill> request,
         CancellationToken ct)
     {
-        if (!IsAdmin(request.Key))
+        if (!adminHelper.IsAdmin(request.Key))
             return Unauthorized();
 
         await skillsService.AddSkill(request.Data, ct);
@@ -60,10 +48,10 @@ public class SkillsController(
         [FromBody] AdminRequest<AddAccomplishmentDto> request,
         CancellationToken ct)
     {
-        if (!IsAdmin(request.Key))
+        if (!adminHelper.IsAdmin(request.Key))
             return Unauthorized();
 
-        await skillsService.AddAccomplishment(request.Data.Text, request.Data.SkillNames, ct);
+        await skillsService.AddAccomplishment(request.Data?.Text ?? "", request.Data?.SkillNames ?? [], ct);
 
         return NoContent();
     }
@@ -73,10 +61,10 @@ public class SkillsController(
         [FromBody] AdminRequest<AddSynonymDto> request,
         CancellationToken ct)
     {
-        if (!IsAdmin(request.Key))
+        if (!adminHelper.IsAdmin(request.Key))
             return Unauthorized();
 
-        await skillsService.AddSynonym(request.Data.Name, request.Data.SkillName, ct);
+        await skillsService.AddSynonym(request.Data?.Name ?? "", request.Data?.SkillName ?? "", ct);
 
         return NoContent();
     }
@@ -86,10 +74,10 @@ public class SkillsController(
         [FromBody] AdminRequest<string> request,
         CancellationToken ct)
     {
-        if (!IsAdmin(request.Key))
+        if (!adminHelper.IsAdmin(request.Key))
             return Unauthorized();
 
-        await skillsService.RemoveSkill(request.Data, ct);
+        await skillsService.RemoveSkill(request.Data ?? "", ct);
 
         return NoContent();
     }

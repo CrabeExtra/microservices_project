@@ -38,6 +38,8 @@ builder.Services.AddAuthorization();
 // Application layer
 builder.Services.AddApplication();
 
+builder.Services.AddHttpClient();
+
 // Database layer
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") ?? "";
 builder.Services.AddDatabase(connectionString);

@@ -2460,19 +2460,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\Jude\\.nuget\\packages\\": {}
+    "/root/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Jude\\Documents\\Projects\\Microservices\\microservices_project\\Activity\\Activity.csproj",
+      "projectUniqueName": "/mnt/f/Projects/microservices_project/Activity/Activity.csproj",
       "projectName": "Activity",
-      "projectPath": "C:\\Users\\Jude\\Documents\\Projects\\Microservices\\microservices_project\\Activity\\Activity.csproj",
-      "packagesPath": "C:\\Users\\Jude\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Jude\\Documents\\Projects\\Microservices\\microservices_project\\Activity\\obj\\",
+      "projectPath": "/mnt/f/Projects/microservices_project/Activity/Activity.csproj",
+      "packagesPath": "/root/.nuget/packages/",
+      "outputPath": "/mnt/f/Projects/microservices_project/Activity/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\Jude\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        "/root/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net10.0"
@@ -2497,7 +2497,7 @@
         "auditLevel": "low",
         "auditMode": "all"
       },
-      "SdkAnalysisLevel": "10.0.300"
+      "SdkAnalysisLevel": "10.0.400"
     },
     "frameworks": {
       "net10.0": {
@@ -2552,7 +2552,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.300/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "/root/.dotnet/sdk/10.0.405/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.AspNetCore": "(,10.0.32767]",
           "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",
